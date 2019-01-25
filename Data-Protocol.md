@@ -11,7 +11,7 @@
 2. 遍历仓库 code根目录有`.graan/config.json`
 3. 如果没有
   - 创建
-  - 现有的(不推荐)
+  - [ ] 现有的(不推荐)
 
 ### label
 - _review 总结
