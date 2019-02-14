@@ -18,14 +18,13 @@
 
    (3) 根据(1)中获取的client id client secret 和 (2)中获取的code 实现post 请求api[实现获取用户token  2. Users are redirected back to your site by GitHub](https://developer.github.com/apps/building-oauth-apps/authorizing-oauth-apps/)
       请求成功会回执token eg:
-
+```
          {
             "access_token" = 2ee1163deb7f5fd74e101e818805cd7296e7dd68;
              scope = "";
              "token_type" = bearer;
          }
-
-
+```
    (4) 存储token 作为认证 可实现其他用户相关功能
         
   
@@ -35,6 +34,35 @@
  
    
 2. 遍历仓库 code根目录有`.graan/config.json`
+   
+   基本逻辑：
+```
+   if (存在目标文件仓库集) {
+        if (没有默认标签) {
+           打好默认标签eg 日记，笔记等
+        }
+        展示出来仓库，列出日记,笔记等
+        if (没有笔记) { 
+           默认创建出第一条笔记
+        }
+   } else {
+       创建第一个目标仓库
+       创建标识仓库文件
+       打好默认标签eg 日记，笔记等
+       默认创建出第一条笔记
+   }
+```
+
+  相关API：
+ * 查询存在目标文件仓库集: 
+```
+//Get
+NSString *url = [NSString stringWithFormat:@"/search/code?q=+user:%@+path:.graan+filename:%@",loginName,FIRGraanConfigFileName];
+```
+ * 增删改查issue [eg 笔记条目](https://developer.github.com/v3/issues/)
+ * 增删改查Label [日记，笔记 等标记](https://developer.github.com/v3/issues/labels/)
+ * 增删改查comment[具体一条issue 下的评论](https://developer.github.com/v3/issues/comments/)
+  
 3. 如果没有
   - 创建
   - [ ] 现有的(不推荐)
