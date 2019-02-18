@@ -65,7 +65,8 @@ NSString *url = [NSString stringWithFormat:@"/search/code?q=+user:%@+path:.graan
 ### label
 - _review 总结
 - _note 笔记
-
+- _bookmark 书签
+- _delete 删除
 - 自己创建的label
 
 
