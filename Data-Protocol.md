@@ -80,7 +80,7 @@ NSString *url = [NSString stringWithFormat:@"/search/code?q=+user:%@+path:.graan
 缺点: 时间无法修改
 
 ### 书签
-通过软件或小工具, 将链接内容抓取并存为一条issue, 同时打上`书签`标签.
+通过软件或小工具, 将链接内容抓取并存为一条issue, 同时打上`_bookmark`标签.
 close这条issue就是将这个书签存档, 同时还可以全文被搜索.
 
 默认第一条comment里缓存原文
