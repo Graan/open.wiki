@@ -60,6 +60,7 @@
 NSString *url = [NSString stringWithFormat:@"/search/code?q=+user:%@+path:.graan+filename:%@",loginName,FIRGraanConfigFileName];
 ```
  * 增删改查issue [eg 笔记条目](https://developer.github.com/v3/issues/)
+   ⚠️注意：删除一个issue 使用添加一个删除标签_delete 的patch请求方式 
  * 增删改查Label [日记，笔记 等标记](https://developer.github.com/v3/issues/labels/)
  * 增删改查comment[具体一条issue 下的评论](https://developer.github.com/v3/issues/comments/)
   
