@@ -71,7 +71,8 @@ NSString *url = [NSString stringWithFormat:@"/search/code?q=+user:%@+path:.graan
 
 
 ### 笔记
-新建一条issue 自动打上`_note`label
+新建一条issue 自动打上`_note` label,删除笔记时打上`_delete` label  
+显示笔记列表时根据`_note`查询并去除包含`_delete`的issue
 
 ### 日记
 **_只使用1条issue记录所有日记_**. 每条评论就是一天日记, 一天可以记多条. 每条都可以使用reaction表情来记录当时的情绪. 每一个修改都有版本历史. 自动打上`_review`label
