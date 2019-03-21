@@ -30,20 +30,20 @@
    
 2. 遍历仓库 code根目录有`.graan/config.json`
    
-   基本逻辑：
+   基本逻辑：（当前已优先展示缓存的仓库、笔记、日记、书签，隐式拉取最新第一页数据进行刷新处理 提高展示和交互效率）
 ```
    if (用户仓库数为0) { //判断目的:避免空仓库数情况 无法正常操作检索目标文件仓库问题
        创建第一个目标仓库
        创建标识仓库文件
-       默认创建出第一条笔记
+       默认创建出第一条日记
    } else {
        if (存在目标文件仓库集) {
           if (没有默认标签) {
               打好默认标签eg 日记，笔记等
           }
           展示出来仓库，列出日记,笔记等
-          if (没有笔记) { 
-             默认创建出第一条笔记
+          if (没有日记) { 
+             默认创建出第一条日记
           }
        } else {
            创建第一个目标仓库
@@ -60,7 +60,7 @@
 NSString *url = [NSString stringWithFormat:@"/search/code?q=+user:%@+path:.graan+filename:%@",loginName,FIRGraanConfigFileName];
 ```
  * 增删改查issue [eg 笔记条目](https://developer.github.com/v3/issues/)
-   ⚠️注意：删除一个issue 使用添加一个删除标签_delete 的patch请求方式 
+   ⚠️注意：删除一个issue 使用添加一个删除标签_delete 并且 state 字段对应的value 改为 @"closed" 的patch请求方式 
  * 增删改查Label [日记，笔记 等标记](https://developer.github.com/v3/issues/labels/)
  * 增删改查comment[具体一条issue 下的评论](https://developer.github.com/v3/issues/comments/)
   
