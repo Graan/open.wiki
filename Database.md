@@ -41,6 +41,7 @@
 {
 	"id": 410647133,
 	"number": 5,
+        "repository_url":"https://api.github.com/repos/tianyu704/Test"
 	"title": "记录",
 	"labels": [{
 		"id": 1217139811,
@@ -56,7 +57,8 @@
 	"created_at": "2019-02-15T07:56:07Z",
 	"updated_at": "2019-03-25T10:07:56Z",
 	"closed_at": null,
-	"body": "这里记录   大发发"
+	"body": "这里记录   大发发",
+        "has_local_change":1
 }
 ```
 ## IssueComment
@@ -65,8 +67,10 @@
 	"id": 463037067,
 	"created_at": "2019-02-13T03:00:29Z",
 	"updated_at": "2019-02-14T06:33:22Z",
+        "issue_url": "https://api.github.com/repos/tianyu704/Test/issues/1",
 	"author_association": "OWNER",
 	"body": "# 大标题\n```code hejeueu```\n* wws\n* zzzzz\n~~哈哈~~\n\n## 小标题",
+        "has_local_change":1,
 	"reactions": {
 		"url": "https://api.github.com/repos/tianyu704/Test/issues/comments/463037067/reactions",
 		"total_count": 4,
@@ -85,10 +89,10 @@
 ```
 {
 	"id": 1258786034,
-	"node_id": "MDU6TGFiZWwxMjU4Nzg2MDM0",
 	"url": "https://api.github.com/repos/tianyu704/Test/labels/_bookmark",
 	"name": "_bookmark",
 	"color": "ededed",
-	"default": false
+	"default": false,
+        "has_local_change":1
 }
 ```
