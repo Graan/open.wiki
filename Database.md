@@ -36,6 +36,18 @@
 2. 用户手动在github修改内容后无法写入到log文件中，因此无法根据log文件同步到最新内容
 
 # 表结构
+## User
+```
+{
+	"login": "tianyu704",
+	"id": 7546212,
+	"avatar_url": "https://avatars3.githubusercontent.com/u/7546212?v=4",
+	"name": "Hugo.Guo",
+	"email": "839629712@qq.com",
+	"created_at": "2014-05-11T02:07:59Z",
+	"updated_at": "2019-03-26T08:35:21Z"
+}
+```
 ## Issue
 ```
 {
