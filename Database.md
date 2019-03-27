@@ -45,7 +45,6 @@
 	"title": "记录",
 	"labels": [{
 		"id": 1217139811,
-		"node_id": "MDU6TGFiZWwxMjE3MTM5ODEx",
 		"url": "https://api.github.com/repos/tianyu704/Test/labels/_note",
 		"name": "_note",
 		"color": "ededed",
