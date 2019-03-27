@@ -34,3 +34,61 @@
 缺点：  
 1. log文件的处理比较复杂，怎么对比，怎么解决多端登录后的冲突，数据也会越来越多，每次对比本地log和远端log产生的逻辑判断比较复杂且耗时
 2. 用户手动在github修改内容后无法写入到log文件中，因此无法根据log文件同步到最新内容
+
+# 表结构
+## Issue
+```
+{
+	"id": 410647133,
+	"number": 5,
+	"title": "记录",
+	"labels": [{
+		"id": 1217139811,
+		"node_id": "MDU6TGFiZWwxMjE3MTM5ODEx",
+		"url": "https://api.github.com/repos/tianyu704/Test/labels/_note",
+		"name": "_note",
+		"color": "ededed",
+		"default": false
+	}],
+	"state": "open",
+	"locked": false,
+	"comments": 1,
+	"created_at": "2019-02-15T07:56:07Z",
+	"updated_at": "2019-03-25T10:07:56Z",
+	"closed_at": null,
+	"body": "这里记录   大发发"
+}
+```
+## IssueComment
+```
+{
+	"id": 463037067,
+	"created_at": "2019-02-13T03:00:29Z",
+	"updated_at": "2019-02-14T06:33:22Z",
+	"author_association": "OWNER",
+	"body": "# 大标题\n```code hejeueu```\n* wws\n* zzzzz\n~~哈哈~~\n\n## 小标题",
+	"reactions": {
+		"url": "https://api.github.com/repos/tianyu704/Test/issues/comments/463037067/reactions",
+		"total_count": 4,
+		"+1": 1,
+		"-1": 1,
+		"laugh": 1,
+		"hooray": 0,
+		"confused": 0,
+		"heart": 1,
+		"rocket": 0,
+		"eyes": 0
+	}
+}
+```
+## Label
+```
+{
+	"id": 1258786034,
+	"node_id": "MDU6TGFiZWwxMjU4Nzg2MDM0",
+	"url": "https://api.github.com/repos/tianyu704/Test/labels/_bookmark",
+	"name": "_bookmark",
+	"color": "ededed",
+	"default": false
+}
+```
