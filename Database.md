@@ -79,7 +79,6 @@
 	"created_at": "2019-02-13T03:00:29Z",
 	"updated_at": "2019-02-14T06:33:22Z",
         "issue_url": "https://api.github.com/repos/tianyu704/Test/issues/1",
-	"author_association": "OWNER",
 	"body": "# 大标题\n```code hejeueu```\n* wws\n* zzzzz\n~~哈哈~~\n\n## 小标题",
         "has_local_change":1,
 	"reactions": {
