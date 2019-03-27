@@ -40,7 +40,7 @@
 ```
 {
 	"login": "tianyu704",
-	"id": 7546212,
+	"id": 7546212,//PrimaryKey
 	"avatar_url": "https://avatars3.githubusercontent.com/u/7546212?v=4",
 	"name": "Hugo.Guo",
 	"email": "839629712@qq.com",
@@ -51,7 +51,7 @@
 ## Issue
 ```
 {
-	"id": 410647133,
+	"id": 410647133,//PrimaryKey
 	"number": 5,
         "repository_url":"https://api.github.com/repos/tianyu704/Test"
 	"title": "记录",
@@ -75,14 +75,14 @@
 ## IssueComment
 ```
 {
-	"id": 463037067,
+	"id": 463037067,//PrimaryKey
 	"created_at": "2019-02-13T03:00:29Z",
 	"updated_at": "2019-02-14T06:33:22Z",
         "issue_url": "https://api.github.com/repos/tianyu704/Test/issues/1",
 	"body": "# 大标题\n```code hejeueu```\n* wws\n* zzzzz\n~~哈哈~~\n\n## 小标题",
         "has_local_change":1,
 	"reactions": {
-		"url": "https://api.github.com/repos/tianyu704/Test/issues/comments/463037067/reactions",
+		"url": "https://api.github.com/repos/tianyu704/Test/issues/comments/463037067/reactions",//PrimaryKey
 		"total_count": 4,
 		"+1": 1,
 		"-1": 1,
@@ -98,7 +98,7 @@
 ## Label
 ```
 {
-	"id": 1258786034,
+	"id": 1258786034,//PrimaryKey
 	"url": "https://api.github.com/repos/tianyu704/Test/labels/_bookmark",
 	"name": "_bookmark",
 	"color": "ededed",
