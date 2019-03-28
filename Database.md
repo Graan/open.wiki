@@ -81,21 +81,20 @@
         "issue_url": "https://api.github.com/repos/tianyu704/Test/issues/1",
 	"body": "# 大标题\n```code hejeueu```\n* wws\n* zzzzz\n~~哈哈~~\n\n## 小标题",
         "has_local_change":1,
-        "state":"", //delete/create/update
-	"reactions": {
-		"url": "https://api.github.com/repos/tianyu704/Test/issues/comments/463037067/reactions",//PrimaryKey
-		"total_count": 4,
-		"+1": 1,
-		"-1": 1,
-		"laugh": 1,
-		"hooray": 0,
-		"confused": 0,
-		"heart": 1,
-		"rocket": 0,
-		"eyes": 0
-	}
+        "state":"" //delete/create/update
 }
 ```
+## Reaction
+```
+{
+	"id": 1232112341234,
+	"content": "heart",
+	"comment_id": 1231341234,
+	"has_local_change": 0,
+	"state": "delete" // delete/create
+}
+```
+
 ## Label
 ```
 {
