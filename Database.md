@@ -117,3 +117,16 @@
 	"updated_at": "2019-03-06T06:58:24Z"
 }
 ```
+# 本地数据库操作及数据同步细节
+1. 创建仓库暂时只支持在线创建。创建完仓库的同时要在线创建默认的日记Issue，在线创建默认的日记IssueComment
+2. 用户切换到日记页面，检测当前仓库有没有日记Issue，没有先创建日记Issue，再创建日记IssueComment
+3. 其他Issue，IssueComment，Label表都离线操作，数据定时统一上传和更新
+## Issue表
+1. 用户修改日记/书签的标题、内容、标签后优先修改到Issue表中，并将has_local_change值改成1
+2. 用户创建日记/书签，取当前时间戳作为Id存储到数据库中，并将has_local_change值改成1
+3. 定时上传Issue，检查has_local_change=1的数据，分为两组：第一组是number=0，代表新创建的Issue，遍历并执行创建接口，创建成功后将这条数据从数据库中删除并且把接口返回的Issue信息存入数据库完成上传操作；第二组是number≠0，代表是修改的Issue，遍历执行更新接口并把返回结果更新到本地数据库中完成上传操作
+4. 数据都上传完后，执行下载接口，下载前取当前系统时间sinceNew作为临时变量，请求Issue列表时传入since=上次更新时间，下载完成后将结果更新到数据库中，并更新本地since=sinceNew
+## Label表
+1. 用户创建Label后存入Label表中
+
+
