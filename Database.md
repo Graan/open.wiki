@@ -140,9 +140,9 @@
 2. 用户创建日记时，取时间戳作为Id，state="create"，has_local_change=1存入IssueComment表中，如果有reaction的添加或删除，同时更新Reaction表
 3. 用户删除日记时，state="delete"，has_local_change=1更新IssueComment表，将此IssueComment关联的reaction的state="delete"并更新
 4. 定时上传，查询has_local_change=1的数据根据state字段分类
-- state="update",将更新内容上传并将返回结果更新到数据库，检查该IssueComment关联的reaction，把has_local_change=1的reaction根据state执行删除或创建操作
-- state="create",将创建内容上传,成功后将旧IssueComment删除，将返回结果更新到数据库，检查旧IssueComment关联的reaction，更新comment_id为新IssueComment的id，再把has_local_change=1的reaction根据state执行删除或创建操作
-- state="delete",将删除的IssueComment执行删除接口，成功后删除本地IssueComment并删除关联的reaction
+    - state="update",将更新内容上传并将返回结果更新到数据库，检查该IssueComment关联的reaction，把has_local_change=1的reaction根据state执行删除或创建的上传操作，成功后添加上新的reaction并删除旧的reaction
+    - state="create",将创建内容上传,成功后将旧IssueComment删除，将返回结果更新到数据库，检查旧IssueComment关联的reaction，更新comment_id为新IssueComment的id，再把has_local_change=1的reaction根据state执行删除或创建的上传操作，成功后添加上新的reaction并删除旧的reaction
+    - state="delete",将删除的IssueComment执行删除接口，成功后删除本地IssueComment并删除关联的reaction
 5. 4执行完后，执行更新IssueComment接口，更新本地表
 
 
