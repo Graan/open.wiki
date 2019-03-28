@@ -136,10 +136,13 @@
   
 说明：由于同步Issue表时，新创建的Label会通过更新Issue的方式在github端创建，因此上传Label表时无需再上传新建的Label，只需把删除的Label上传即可。冗余Label来自Issue上传后新Label会存储到Label库中，旧Label失效，但不能直接删除，有可能被其他Issue引用，但经过5中的过滤后可以保证此Label是冗余，再删除。本地创建且没有被Issue引用的Label上传不上传没有关系
 ## IssueComment
-1. 用户修改日记时，修改相应字段，state="update"，has_local_change=1更新IssueComment表
-2. 用户创建日记时，取时间戳作为Id，state="create"，has_local_change=1存入IssueComment表中
-3. 用户删除日记时，state="delete"，has_local_change=1更新IssueComment表
-4. 定时上传，查询has_local_change=1的数据根据state字段执行更新，修改，删除操作，删除成功后删除本地数据
+1. 用户修改日记时，修改相应字段，state="update"，has_local_change=1，更新IssueComment表，如果有reaction的添加或删除，同时更新Reaction表
+2. 用户创建日记时，取时间戳作为Id，state="create"，has_local_change=1存入IssueComment表中，如果有reaction的添加或删除，同时更新Reaction表
+3. 用户删除日记时，state="delete"，has_local_change=1更新IssueComment表，将此IssueComment关联的reaction的state="delete"并更新
+4. 定时上传，查询has_local_change=1的数据根据state字段分类
+- state="update",将更新内容上传并将返回结果更新到数据库，检查该IssueComment关联的reaction，把has_local_change=1的reaction根据state执行删除或创建操作
+- state="create",将创建内容上传,成功后将旧IssueComment删除，将返回结果更新到数据库，检查旧IssueComment关联的reaction，更新comment_id为新IssueComment的id，再把has_local_change=1的reaction根据state执行删除或创建操作
+- state="delete",将删除的IssueComment执行删除接口，成功后删除本地IssueComment并删除关联的reaction
 5. 4执行完后，执行更新IssueComment接口，更新本地表
 
 
