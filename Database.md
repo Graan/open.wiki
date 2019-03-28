@@ -81,6 +81,7 @@
         "issue_url": "https://api.github.com/repos/tianyu704/Test/issues/1",
 	"body": "# 大标题\n```code hejeueu```\n* wws\n* zzzzz\n~~哈哈~~\n\n## 小标题",
         "has_local_change":1,
+        "state":"", //delete/create/update
 	"reactions": {
 		"url": "https://api.github.com/repos/tianyu704/Test/issues/comments/463037067/reactions",//PrimaryKey
 		"total_count": 4,
@@ -103,6 +104,7 @@
 	"name": "_bookmark",
 	"color": "ededed",
 	"default": false,
+        "state":"", //delete/create/""
         "has_local_change":1
 }
 ```
@@ -120,13 +122,25 @@
 # 本地数据库操作及数据同步细节
 1. 创建仓库暂时只支持在线创建。创建完仓库的同时要在线创建默认的日记Issue，在线创建默认的日记IssueComment
 2. 用户切换到日记页面，检测当前仓库有没有日记Issue，没有先创建日记Issue，再创建日记IssueComment
-3. 其他Issue，IssueComment，Label表都离线操作，数据定时统一上传和更新
+3. 其他Issue，IssueComment，Label表都离线操作，数据定时（暂定60s）统一上传和更新
 ## Issue表
-1. 用户修改日记/书签的标题、内容、标签后优先修改到Issue表中，并将has_local_change值改成1
-2. 用户创建日记/书签，取当前时间戳作为Id存储到数据库中，并将has_local_change值改成1
+1. 用户修改笔记/书签的state（删除操作）、标题、内容、标签后优先修改到Issue表中，将has_local_change值改成1
+2. 用户创建笔记/书签，取当前时间戳作为Id存储到数据库中，并将has_local_change值改成1
 3. 定时上传Issue，检查has_local_change=1的数据，分为两组：第一组是number=0，代表新创建的Issue，遍历并执行创建接口，创建成功后将这条数据从数据库中删除并且把接口返回的Issue信息存入数据库完成上传操作；第二组是number≠0，代表是修改的Issue，遍历执行更新接口并把返回结果更新到本地数据库中完成上传操作
 4. 数据都上传完后，执行下载接口，下载前取当前系统时间sinceNew作为临时变量，请求Issue列表时传入since=上次更新时间，下载完成后将结果更新到数据库中，并更新本地since=sinceNew
 ## Label表
-1. 用户创建Label后存入Label表中
+1. 用户创建Label后取当前时间戳作为Id，state="create"，存入数据库中
+2. 用户删除Label，将state="delete"，更新数据库
+3. 定时上传Label信息，取state="delete"的数据执行删除Label接口，删除成功后本地删除此Label
+4. 3执行完后执行更新Label操作，并更新本地数据库
+5. 去除冗余Label，查询state="create"且数据库中无关联的Issue的Label集合，遍历集合查询每条Label的url在Label库中是否有重复，有则删除此Label  
+  
+说明：由于同步Issue表时，新创建的Label会通过更新Issue的方式在github端创建，因此上传Label表时无需再上传新建的Label，只需把删除的Label上传即可。冗余Label来自Issue上传后新Label会存储到Label库中，旧Label失效，但不能直接删除，有可能被其他Issue引用，但经过5中的过滤后可以保证此Label是冗余，再删除。本地创建且没有被Issue引用的Label上传不上传没有关系
+## IssueComment
+1. 用户修改日记时，修改相应字段，state="update"，has_local_change=1更新IssueComment表
+2. 用户创建日记时，取时间戳作为Id，state="create"，has_local_change=1存入IssueComment表中
+3. 用户删除日记时，state="delete"，has_local_change=1更新IssueComment表
+4. 定时上传，查询has_local_change=1的数据根据state字段执行更新，修改，删除操作，删除成功后删除本地数据
+5. 4执行完后，执行更新IssueComment接口，更新本地表
 
 
