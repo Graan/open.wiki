@@ -123,6 +123,7 @@
 1. 创建仓库暂时只支持在线创建。创建完仓库的同时要在线创建默认的日记Issue，在线创建默认的日记IssueComment
 2. 用户切换到日记页面，检测当前仓库有没有日记Issue，没有先创建日记Issue，再创建日记IssueComment
 3. 其他Issue，IssueComment，Label表都离线操作，数据定时（暂定60s）统一上传和更新
+4. 循环拉取的顺序Repository->Issue->IssueComment->Reaction,Label可与Issue同时开始拉取
 ## Issue表
 1. 用户修改笔记/书签的state（删除操作）、标题、内容、标签后优先修改到Issue表中，将has_local_change值改成1
 2. 用户创建笔记/书签，取当前时间戳作为Id存储到数据库中，并将has_local_change值改成1
@@ -146,4 +147,8 @@
     - state="delete",将删除的IssueComment执行删除接口，成功后删除本地IssueComment并删除关联的reaction
 5. 4执行完后，执行更新IssueComment接口，更新本地表
 
-
+## Repository表
+1. 用拉取.graan文件方式获取repos列表
+2. 遍历repos根据id查询本地数据库中是否有repo，如果数据库中没有但存在相同名字的repo，则删除库中的repo及issue，comment，reaction，label等信息后存入新repo，否则直接存入新repo。
+3. 查询库中所有repo，判断是否都在拉取的repos列表中，如果有不存在的，请求拉取repo接口，如果接口返回404，则删除本地repo及其他相关表
+4. 拉取顺序。处理完Repository，可同时异步拉取Issue和label，拉取完Issue依次同步拉取->IssueComment->Reaction
